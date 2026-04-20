@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: #fcfbe1;
+    overflow: hidden;
+  }
+}
+
+/* TipTap editor */
+.tiptap {
+  outline: none;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #7A9468;
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.5em;
+  margin-bottom: 0.25em;
+}
+
+.tiptap p {
+  margin-bottom: 0.5em;
+}
+
+.tiptap p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dark mode */
+.dark-mode .tiptap p,
+.dark-mode .tiptap h2,
+.dark-mode .tiptap li {
+  color: #D6D0C4;
+}
+
+.dark-mode .tiptap p.is-editor-empty:first-child::before {
+  color: #3A3830;
+}
