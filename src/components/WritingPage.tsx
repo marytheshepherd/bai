@@ -35,7 +35,7 @@ const TabIndent = Extension.create({
   },
 });
 
-/** Prevents Enter from inserting a newline — used in the title editor. */
+/** Prevents Enter from inserting a newline (for title) */
 const NoNewline = Extension.create({
   name: "noNewline",
   addKeyboardShortcuts() {
@@ -199,8 +199,8 @@ export default function WritingPage() {
         data-tauri-drag-region
       />
 
-      {/* 1-inch margins */}
-      <div className="px-[1in] pt-[1in] pb-[1.5in]">
+      {/* 1-inch margins + padding for fixed bars */}
+      <div className="px-[1in] pt-[calc(0.5in+2.75rem)] pb-[calc(1.5in+2.75rem)]">
         {/* Title — TipTap editor for selection + formatting */}
         <div style={{ fontSize: zoom * 2, marginBottom: "1.5rem" }}>
           {titleEditor && (

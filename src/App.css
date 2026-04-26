@@ -8,10 +8,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body {
+  html, body {
     font-family: "Inter", system-ui, sans-serif;
     background: #fcfbe1;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 }
 
