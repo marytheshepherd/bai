@@ -41,12 +41,12 @@ export default function LandingPage() {
 
   return (
     <div
-      className="group min-h-screen select-none transition-colors duration-300"
+      className="group relative h-screen overflow-hidden select-none transition-colors duration-300"
       style={{ backgroundColor: theme.landingBg }}
     >
       {/* Drag region + window controls */}
       <div
-        className="absolute top-0 left-0 right-0 h-10 flex items-center justify-end pr-3"
+        className="absolute top-0 left-0 right-0 h-10 z-10 flex items-center justify-end pr-3"
         data-tauri-drag-region
       >
         <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -54,6 +54,7 @@ export default function LandingPage() {
         </div>
       </div>
 
+      <div className="h-full overflow-y-auto">
       <div className="max-w-2xl mx-auto px-8 pt-12 pb-16">
         {/* App icon — click to toggle dark/light */}
         <div className="mb-8">
@@ -109,6 +110,7 @@ export default function LandingPage() {
             </p>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

@@ -50,7 +50,10 @@ export default function WritingPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [loaded, setLoaded] = useState(false);
-  const [fontFamily, setFontFamily] = useState<FontFamily>("serif");
+  const [fontFamily, setFontFamily] = useState<FontFamily>(() => {
+    const saved = localStorage.getItem("fontFamily");
+    return saved === "sans" ? "sans" : "serif";
+  });
   const [zoom, setZoom] = useState(14);
   const [darkMode] = useState(() => {
     const saved = localStorage.getItem("darkMode");
@@ -70,6 +73,10 @@ export default function WritingPage() {
       window.removeEventListener("keydown", hide);
     };
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem("fontFamily", fontFamily);
+  }, [fontFamily]);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bodyEditorRef = useRef<ReturnType<typeof useEditor>>(null);
 
